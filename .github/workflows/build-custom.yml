@@ -1,0 +1,32 @@
+name: Build Custom StepForge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows application
+        run: npm run package:windows
+
+      - name: Upload application
+        uses: actions/upload-artifact@v4
+        with:
+          name: StepForge-No-Cursor
+          path: releases/*.exe
+          if-no-files-found: error
