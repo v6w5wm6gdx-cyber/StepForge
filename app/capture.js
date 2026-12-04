@@ -1852,7 +1852,7 @@ public static class SFHook {
       var ci = new CURSORINFO(); ci.cbSize = Marshal.SizeOf(typeof(CURSORINFO));
       ICONINFO ii;
       if (GetCursorInfo(ref ci) && (ci.flags & 1) != 0 && GetIconInfo(ci.hCursor, out ii)) {
-        DrawIconEx(mem, x - m.left - ii.xHotspot, y - m.top - ii.yHotspot, ci.hCursor, 0, 0, 0, IntPtr.Zero, 3);
+        //DrawIconEx(mem, x - m.left - ii.xHotspot, y - m.top - ii.yHotspot, ci.hCursor, 0, 0, 0, IntPtr.Zero, 3);
         DeleteObject(ii.hbmMask);
         DeleteObject(ii.hbmColor);
       }
